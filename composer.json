@@ -1,0 +1,33 @@
+{
+  "name": "multifactor/multifactor",
+  "description": "Multifactor's SDK for PHP. Install it with: composer require multifactor/multifactor",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://multifactor.com/docs",
+  "support": {
+    "source": "https://github.com/multifactor/multifactor-php",
+    "docs": "https://multifactor.com/docs"
+  },
+  "require": {
+    "php": ">=8.2",
+    "ext-json": "*",
+    "ext-openssl": "*",
+    "guzzlehttp/guzzle": "^7.8"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "Multifactor\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Multifactor\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
