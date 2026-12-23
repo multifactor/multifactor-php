@@ -12,7 +12,7 @@ use Multifactor\ApiClient;
 class MultifactorBase
 {
     /** The one version of all eight SDKs (sdks/VERSION). */
-    public const VERSION = '0.1.0';
+    public const VERSION = '1.0.0';
 
     public readonly ServicesResource $services;
     public readonly PortalsResource $portals;
