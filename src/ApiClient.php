@@ -173,10 +173,12 @@ final class ApiClient
             }
             return new MultifactorException($status, $inner, $wait);
         }
+        // One IP address that calls too often is refused before the API, which can then add no code.
+        $limited = $status === 429;
         return new MultifactorException($status, [
-            'code' => "http_{$status}",
+            'code' => $limited ? 'rate_limited' : "http_{$status}",
             'message' => "The API answered {$status} without an error of its own.",
-            'docs_url' => self::ERRORS_PAGE,
+            'docs_url' => self::ERRORS_PAGE . ($limited ? '#rate_limited' : ''),
         ], $wait);
     }
 

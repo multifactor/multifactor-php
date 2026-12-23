@@ -182,6 +182,19 @@ final class ApiTest extends TestCase
         }
     }
 
+    public function testACallThatCloudflareRefusesForItsIpAddressIsRateLimitedToo(): void
+    {
+        self::need('MULTIFACTOR_TEST_LIMITED_URL');
+        try {
+            (new Multifactor($this->key, (string) getenv('MULTIFACTOR_TEST_LIMITED_URL'), 0))->services->list();
+            self::fail('no error');
+        } catch (MultifactorException $error) {
+            self::assertSame([429, 'rate_limited'], [$error->status, $error->errorCode]);
+            self::assertSame(self::ERRORS_PAGE . '#rate_limited', $error->docsUrl);
+            self::assertSame(60.0, $error->retryAfter);
+        }
+    }
+
     public function testAPortalIsMadeWithItsHalvesByTheSdkAlone(): void
     {
         $multifactor = $this->client();
